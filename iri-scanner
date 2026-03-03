@@ -1,0 +1,87 @@
+#!/bin/bash
+
+# ============================================
+# IRI Scanner Service Control Script
+# ============================================
+# Usage: ./iri-scanner {start|stop|restart|status|logs}
+
+ACTION=$1
+
+case $ACTION in
+    start)
+        echo "▶️  Starting IRI Scanner services..."
+        sudo systemctl start iri-scanner-backend
+        sleep 2
+        sudo systemctl start iri-scanner-frontend
+        echo "✅ Services started!"
+        echo "   Backend:  http://localhost:8000"
+        echo "   Frontend: http://localhost:5173"
+        ;;
+    
+    stop)
+        echo "🛑 Stopping IRI Scanner services..."
+        sudo systemctl stop iri-scanner-frontend
+        sudo systemctl stop iri-scanner-backend
+        echo "✅ Services stopped!"
+        ;;
+    
+    restart)
+        echo "🔄 Restarting IRI Scanner services..."
+        sudo systemctl restart iri-scanner-backend
+        sleep 2
+        sudo systemctl restart iri-scanner-frontend
+        echo "✅ Services restarted!"
+        ;;
+    
+    status)
+        echo "📊 IRI Scanner Service Status:"
+        echo ""
+        echo "=== Backend (API) ==="
+        sudo systemctl status iri-scanner-backend --no-pager -l
+        echo ""
+        echo "=== Frontend (UI) ==="
+        sudo systemctl status iri-scanner-frontend --no-pager -l
+        ;;
+    
+    logs)
+        LOG_TYPE=${2:-"both"}
+        case $LOG_TYPE in
+            backend)
+                echo "📜 Backend Logs (Ctrl+C to exit):"
+                sudo tail -f /var/log/iri-scanner/backend.log
+                ;;
+            frontend)
+                echo "📜 Frontend Logs (Ctrl+C to exit):"
+                sudo tail -f /var/log/iri-scanner/frontend.log
+                ;;
+            error)
+                echo "📜 Error Logs (Ctrl+C to exit):"
+                sudo tail -f /var/log/iri-scanner/backend-error.log /var/log/iri-scanner/frontend-error.log
+                ;;
+            *)
+                echo "📜 All Logs (Ctrl+C to exit):"
+                sudo tail -f /var/log/iri-scanner/backend.log /var/log/iri-scanner/frontend.log
+                ;;
+        esac
+        ;;
+    
+    *)
+        echo "IRI Scanner Service Control"
+        echo ""
+        echo "Usage: $0 {start|stop|restart|status|logs}"
+        echo ""
+        echo "Commands:"
+        echo "  start   - Start both backend and frontend services"
+        echo "  stop    - Stop both services"
+        echo "  restart - Restart both services"
+        echo "  status  - Show service status"
+        echo "  logs    - View logs (follow mode)"
+        echo ""
+        echo "Log options:"
+        echo "  $0 logs          - Show all logs"
+        echo "  $0 logs backend  - Show backend logs only"
+        echo "  $0 logs frontend - Show frontend logs only"
+        echo "  $0 logs error    - Show error logs only"
+        exit 1
+        ;;
+esac

@@ -1,0 +1,120 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-01-02 15:37 +0530
+NSE: Loaded 158 scripts for scanning.
+NSE: Script Pre-scanning.
+Initiating NSE at 15:37
+Completed NSE at 15:37, 0.00s elapsed
+Initiating NSE at 15:37
+Completed NSE at 15:37, 0.00s elapsed
+Initiating NSE at 15:37
+Completed NSE at 15:37, 0.00s elapsed
+Initiating Ping Scan at 15:37
+Scanning 3.135.76.30 [4 ports]
+Completed Ping Scan at 15:37, 0.27s elapsed (1 total hosts)
+Initiating Parallel DNS resolution of 1 host. at 15:37
+Completed Parallel DNS resolution of 1 host. at 15:37, 0.04s elapsed
+Initiating SYN Stealth Scan at 15:37
+Scanning ec2-3-135-76-30.us-east-2.compute.amazonaws.com (3.135.76.30) [1000 ports]
+Discovered open port 3389/tcp on 3.135.76.30
+Discovered open port 443/tcp on 3.135.76.30
+Discovered open port 8181/tcp on 3.135.76.30
+Completed SYN Stealth Scan at 15:37, 14.60s elapsed (1000 total ports)
+Initiating Service scan at 15:37
+Scanning 3 services on ec2-3-135-76-30.us-east-2.compute.amazonaws.com (3.135.76.30)
+Completed Service scan at 15:37, 15.30s elapsed (3 services on 1 host)
+Initiating OS detection (try #1) against ec2-3-135-76-30.us-east-2.compute.amazonaws.com (3.135.76.30)
+Retrying OS detection (try #2) against ec2-3-135-76-30.us-east-2.compute.amazonaws.com (3.135.76.30)
+Initiating Traceroute at 15:37
+Completed Traceroute at 15:37, 9.06s elapsed
+Initiating Parallel DNS resolution of 6 hosts. at 15:37
+Completed Parallel DNS resolution of 6 hosts. at 15:37, 0.50s elapsed
+NSE: Script scanning 3.135.76.30.
+Initiating NSE at 15:37
+Completed NSE at 15:38, 33.08s elapsed
+Initiating NSE at 15:38
+Completed NSE at 15:38, 28.81s elapsed
+Initiating NSE at 15:38
+Completed NSE at 15:38, 0.00s elapsed
+Nmap scan report for ec2-3-135-76-30.us-east-2.compute.amazonaws.com (3.135.76.30)
+Host is up (0.26s latency).
+Not shown: 997 filtered tcp ports (no-response)
+PORT     STATE SERVICE       VERSION
+443/tcp  open  ssl/https?
+| ssl-cert: Subject: commonName=auditingapp.register-iri.com
+| Subject Alternative Name: DNS:auditingapp.register-iri.com, DNS:www.auditingapp.register-iri.com
+| Issuer: commonName=Go Daddy Secure Certificate Authority - G2/organizationName=GoDaddy.com, Inc./stateOrProvinceName=Arizona/countryName=US
+| Public Key type: rsa
+| Public Key bits: 4096
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2025-10-13T12:19:40
+| Not valid after:  2026-11-14T12:19:40
+| MD5:     bb2a b09e c15c 257a d7c2 d621 1b3f 256c
+| SHA-1:   2856 4c57 7c28 4e8c 0cea b3f0 bb83 234f 3562 7ae6
+|_SHA-256: b118 3105 c7af d468 4cf9 2eb9 5178 fdb0 5216 d5e6 bf4e 7008 c99d e4a0 1626 5536
+3389/tcp open  ms-wbt-server Microsoft Terminal Services
+|_ssl-date: 2026-01-02T10:08:27+00:00; 0s from scanner time.
+| ssl-cert: Subject: commonName=EC2AMAZ-ITBPF53
+| Issuer: commonName=EC2AMAZ-ITBPF53
+| Public Key type: rsa
+| Public Key bits: 2048
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2025-12-01T07:35:09
+| Not valid after:  2026-06-02T07:35:09
+| MD5:     c41e 4c59 b818 9d70 632b 50f1 e1be d398
+| SHA-1:   c8ac f856 8e28 276d 21bd adc5 58d9 a4f0 5897 557a
+|_SHA-256: 78e0 cb1d 7c61 c44c 057a 5182 7b2a e68b aca5 0674 3f37 b99d 49bb a099 cc80 c43d
+| rdp-ntlm-info: 
+|   Target_Name: EC2AMAZ-ITBPF53
+|   NetBIOS_Domain_Name: EC2AMAZ-ITBPF53
+|   NetBIOS_Computer_Name: EC2AMAZ-ITBPF53
+|   DNS_Domain_Name: EC2AMAZ-ITBPF53
+|   DNS_Computer_Name: EC2AMAZ-ITBPF53
+|   Product_Version: 10.0.20348
+|_  System_Time: 2026-01-02T10:07:56+00:00
+8181/tcp open  ssl/http      WildFly Application Server 15.0.0 - 29.0.1
+| http-methods: 
+|_  Supported Methods: GET HEAD POST
+|_ssl-date: 2026-01-02T10:08:27+00:00; 0s from scanner time.
+|_http-title: Welcome to WildFly
+| ssl-cert: Subject: commonName=auditingapp.register-iri.com
+| Subject Alternative Name: DNS:auditingapp.register-iri.com, DNS:www.auditingapp.register-iri.com
+| Issuer: commonName=Go Daddy Secure Certificate Authority - G2/organizationName=GoDaddy.com, Inc./stateOrProvinceName=Arizona/countryName=US
+| Public Key type: rsa
+| Public Key bits: 4096
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2024-09-28T19:00:33
+| Not valid after:  2025-10-30T19:00:33
+| MD5:     f770 4831 21bc 50f7 0587 42b9 c86c e3d2
+| SHA-1:   c378 03ed 1768 ec05 7d9c aba1 5556 f1e1 8150 5232
+|_SHA-256: 50d4 2a99 b3f9 b32a ddad 2e3f 9439 8e63 7f35 fac7 5d34 5ca9 5841 2620 b924 2896
+| tls-alpn: 
+|   h2
+|_  http/1.1
+|_http-favicon: Unknown favicon MD5: D9C04E84269281A37E8F024578FFD4F3
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+OS fingerprint not ideal because: Missing a closed TCP port so results incomplete
+No OS matches for host
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+TRACEROUTE (using port 443/tcp)
+HOP RTT       ADDRESS
+1   0.68 ms   192.168.1.1
+2   3.22 ms   nsg-static-197.117.75.182-airtel.com (182.75.117.197)
+3   210.37 ms 116.119.57.97
+4   210.35 ms 116.119.109.245
+5   ...
+6   209.89 ms 182.79.146.238
+7   ...
+8   246.90 ms 108.166.248.103
+9   ... 30
+
+NSE: Script Post-scanning.
+Initiating NSE at 15:38
+Completed NSE at 15:38, 0.00s elapsed
+Initiating NSE at 15:38
+Completed NSE at 15:38, 0.00s elapsed
+Initiating NSE at 15:38
+Completed NSE at 15:38, 0.00s elapsed
+Read data files from: /usr/share/nmap
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 111.62 seconds
+           Raw packets sent: 2234 (104.288KB) | Rcvd: 3368 (552.693KB)

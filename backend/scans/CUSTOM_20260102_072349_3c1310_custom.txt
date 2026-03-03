@@ -1,0 +1,22 @@
+Command: nmap -p- 192.168.1.215
+================================================================================
+
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-01-02 12:53 +0530
+Nmap scan report for 192.168.1.215
+Host is up (0.00070s latency).
+Not shown: 65524 filtered tcp ports (no-response)
+PORT     STATE  SERVICE
+443/tcp  open   https
+1514/tcp open   fujitsu-dtcns
+1515/tcp open   ifor-protocol
+3000/tcp closed ppp
+3389/tcp open   ms-wbt-server
+3391/tcp closed savant
+5050/tcp open   mmcc
+5173/tcp open   unknown
+5433/tcp open   pyrrho
+8080/tcp closed http-proxy
+9000/tcp closed cslistener
+MAC Address: 00:22:4D:B1:77:43 (Mitac International)
+
+Nmap done: 1 IP address (1 host up) scanned in 105.44 seconds

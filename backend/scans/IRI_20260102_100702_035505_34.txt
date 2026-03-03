@@ -1,0 +1,13 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-01-02 15:37 +0530
+Nmap scan report for ec2-3-135-76-30.us-east-2.compute.amazonaws.com (3.135.76.30)
+Host is up (0.26s latency).
+Not shown: 997 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+443/tcp  open  https
+|_citrix-brute-xml: FAILED: No domain specified (use ntdomain argument)
+| http-brute:   
+|_  Path "/" does not require authentication
+3389/tcp open  ms-wbt-server
+8181/tcp open  intermapper
+
+Nmap done: 1 IP address (1 host up) scanned in 21.69 seconds

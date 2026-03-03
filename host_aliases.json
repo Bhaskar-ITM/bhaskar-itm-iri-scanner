@@ -1,0 +1,9 @@
+{
+  "3.135.76.30": "Prod-Audit",
+  "3.18.34.103": "Iriprod.ckn8gxulr9wz.us-east-2.rds.amazonaws.com (Prod_DB)",
+  "18.221.192.236": "UAT-Audit",
+  "3.143.53.60": "Iridev.ckn8gxulr9wz.us-east-2.rds.amazonaws.com (Dev_DB)",
+  "3.138.164.20": "Audit-Training",
+  "18.218.143.25": "UAT-SMTP",
+  "3.143.178.28": "UAT-SSO"
+}

@@ -1,0 +1,25 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-01-06 19:13 +0530
+Nmap scan report for ec2-3-18-34-103.us-east-2.compute.amazonaws.com (3.18.34.103)
+Host is up (0.0066s latency).
+Not shown: 995 filtered tcp ports (no-response)
+PORT     STATE  SERVICE
+25/tcp   open   smtp
+| smtp-vuln-cve2010-4344: 
+|_  The SMTP server is not Exim: NOT VULNERABLE
+80/tcp   open   http
+|_http-csrf: Couldn't find any CSRF vulnerabilities.
+|_http-dombased-xss: Couldn't find any DOM based XSS.
+|_http-vuln-cve2014-3704: ERROR: Script execution failed (use -d to debug)
+|_http-aspnet-debug: ERROR: Script execution failed (use -d to debug)
+|_http-stored-xss: Couldn't find any stored XSS vulnerabilities.
+443/tcp  open   https
+|_http-aspnet-debug: ERROR: Script execution failed (use -d to debug)
+|_http-stored-xss: Couldn't find any stored XSS vulnerabilities.
+|_http-dombased-xss: Couldn't find any DOM based XSS.
+|_http-vuln-cve2014-3704: ERROR: Script execution failed (use -d to debug)
+|_http-csrf: Couldn't find any CSRF vulnerabilities.
+|_ssl-ccs-injection: No reply from server (TIMEOUT)
+465/tcp  closed smtps
+6346/tcp closed gnutella
+
+Nmap done: 1 IP address (1 host up) scanned in 179.52 seconds

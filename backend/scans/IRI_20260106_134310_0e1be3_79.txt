@@ -1,0 +1,15 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-01-06 19:13 +0530
+Nmap scan report for ec2-3-135-76-30.us-east-2.compute.amazonaws.com (3.135.76.30)
+Host is up (0.26s latency).
+Not shown: 997 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+443/tcp  open  https
+|_http-vuln-cve2014-3704: ERROR: Script execution failed (use -d to debug)
+|_http-stored-xss: Couldn't find any stored XSS vulnerabilities.
+|_http-csrf: Couldn't find any CSRF vulnerabilities.
+|_http-aspnet-debug: ERROR: Script execution failed (use -d to debug)
+|_http-dombased-xss: Couldn't find any DOM based XSS.
+3389/tcp open  ms-wbt-server
+8181/tcp open  intermapper
+
+Nmap done: 1 IP address (1 host up) scanned in 123.19 seconds

@@ -1,0 +1,34 @@
+{
+  "projects": {
+    "IRI": {
+      "name": "IRI Infrastructure Project",
+      "description": "IRI Infrastructure Network Security Scan",
+      "ips": [
+        { "ip": "3.135.76.30", "desc": "Prod-Audit" },
+        { "ip": "3.18.34.103", "desc": "Prod_DB", "host": "iriprod.ckn8gxulr9wz.us-east-2.rds.amazonaws.com" },
+        { "ip": "18.221.192.236", "desc": "UAT_Audit" },
+        { "ip": "3.143.53.60", "desc": "Dev_DB", "host": "iridev.ckn8gxulr9wz.us-east-2.rds.amazonaws.com" },
+        { "ip": "3.138.164.20", "desc": "Audit-Training" },
+        { "ip": "18.218.143.25", "desc": "UAT-SMTP" },
+        { "ip": "3.143.178.28", "desc": "UAT-SSO" }
+      ]
+    },
+    "INSW": {
+      "name": "INSW Network Project",
+      "description": "INSW Network Infrastructure Security Scan",
+      "ips": [
+        { "ip": "172.16.1.1", "desc": "Node 1" },
+        { "ip": "172.16.1.2", "desc": "Node 2" },
+        { "ip": "172.16.1.3", "desc": "DB Server" },
+        { "ip": "172.16.2.1", "desc": "App Server 1" },
+        { "ip": "172.16.2.2", "desc": "App Server 2" }
+      ]
+    },
+    "MANUAL": {
+      "name": "Manual IP Selection",
+      "description": "Manually enter IP addresses for scanning",
+      "ips": ""
+    }
+  }
+}
+

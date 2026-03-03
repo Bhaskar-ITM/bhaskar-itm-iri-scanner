@@ -1,0 +1,58 @@
+/* ── your original theme (keep) ───────────────────────────────────────── */
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background:#000;
+  color:#00ff88;
+}
+.page{padding:40px;}
+.card{
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  border-radius:8px;
+  border:1px solid #00ff88;
+  max-width:900px;
+}
+input,textarea,select{
+  width:100%;
+  padding:8px;
+  margin:6px 0;
+  background:#000;
+  color:#00ff88;
+  border:1px solid #00ff88;
+  border-radius:4px;
+}
+button{
+  padding:10px 16px;
+  margin-top:8px;
+  cursor:pointer;
+  background:#00ff88;
+  border:none;
+  color:#000;
+  border-radius:6px;
+}
+a{color:#00ff88;text-decoration:none;}
+
+/* ── additional global tweaks for the premium login page ─────────────── */
+:root{
+  /* fallback font for all pages */
+  font-family:Inter,system-ui,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box;}
+/* make .wrap used in Login.jsx take full height */
+html,body,#root{height:100%;}
+/* nicer input focus */
+input:focus,textarea:focus,select:focus{
+  outline:none;
+  border-color:#00ffa0;
+}
+/* error box styling (used in Login.jsx) */
+.errorBox{
+  background:rgba(255,76,76,0.1);
+  border:1px solid rgba(255,76,76,0.25);
+  color:#ffb6b6;
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:13px;
+}
+

@@ -1,0 +1,188 @@
+# Scan Types Configuration
+# Defines scan types, their descriptions, and detection patterns
+
+scan_types:
+  ssl_cipher_enum:
+    name: SSL Cipher Enumeration
+    description: |
+      The HTTPS web services on the affected systems are using the SSLv3 which is insecure.
+      SSLv3 is vulnerable to multiple attacks, including:
+
+      - The POODLE (Padding Oracle on Downgrade Legacy Encryption) attack.
+      - The BEAST (Browser Exploit Against SSL/TLS) attack. In addition to the insecure protocols,
+        the servers are using insecure ciphers.
+
+      Insecure ciphers are those with the following weaknesses:
+      - Ciphers that use key lengths less than 128-bits.
+      - Ciphers that use DES-based encryption.
+      - Ciphers that use RC4-based encryption.
+      - Ciphers market as exportable by US law.
+      - Ciphers that use the MD5 hashing algorithm.
+    detection_patterns:
+      - ssl-enum-ciphers
+      - tls
+    normalization_patterns:
+      - SSL CIPHER ENUMERATION
+
+  brute_force:
+    name: Brute Force Test
+    description: |
+      A Brute Force Attack is the simplest method to gain access to a site or server
+      (or anything that is password protected). It tries various combinations of usernames
+      and passwords repeatedly until it gets in. There is no more possibilities to do this
+      attack on our environment, Because all the dependency ports are blocked.
+    detection_patterns:
+      - brute force
+      - http-brute
+    normalization_patterns:
+      - BRUTE FORCE TEST
+
+  dos_vulnerability:
+    name: DoS Vulnerability Scan
+    description: |
+      A Denial-of-Service (DoS) attack is an attack meant to shut down a machine or network,
+      making it inaccessible to its intended users. DoS attacks accomplish this by flooding
+      the target with traffic or sending it information that triggers a crash.
+    detection_patterns:
+      - dos
+      - denial of service
+    normalization_patterns:
+      - DOS VULNERABILITY SCAN
+
+  vuln_exploit:
+    name: Vulnerability & Exploit Scan
+    description: |
+      A Vulnerability and Exploit Scan identifies security weaknesses in systems by detecting
+      known vulnerabilities (CVEs) and testing for exploitable conditions. This scan checks for
+      common vulnerabilities such as:
+
+      - Outdated software with known security patches missing.
+      - Misconfigurations that could be exploited.
+      - Services with known CVE vulnerabilities.
+      - Potential remote code execution vectors.
+
+      Results marked as 'VULNERABLE' indicate confirmed security issues requiring remediation.
+    detection_patterns:
+      - vuln
+      - exploit
+      - cve
+    normalization_patterns:
+      - VULNERABILITY & EXPLOIT SCAN
+      - VULNERABILITY AND EXPLOIT SCAN
+
+  slowloris:
+    name: HTTP Slowloris Check
+    description: |
+      A DDoS (Distributed Denial of Service) attack is a malicious attempt to disrupt the
+      normal traffic of a targeted server, service, or network by overwhelming it with a flood
+      of internet traffic from multiple sources. This can cause the target to become slow,
+      unresponsive, or completely unavailable to legitimate users.
+    detection_patterns:
+      - slowloris
+    normalization_patterns:
+      - HTTP SLOWLORIS CHECK
+
+  aggressive:
+    name: Aggressive Scan
+    description: |
+      An Aggressive Scan is a fast and intensive network scanning mode that collects detailed
+      information about a target—such as operating system, service versions, and network paths—by
+      sending a high volume of probes, making it easily detectable.
+    detection_patterns:
+      - aggressive
+      - os detection
+    normalization_patterns:
+      - AGGRESSIVE SCAN
+
+  default:
+    name: Network Scan
+    description: |
+      General network scan to identify open ports and services on target systems.
+    detection_patterns: []
+    normalization_patterns: []
+
+# Vulnerability Detection Configuration
+vulnerability_detection:
+  positive_indicators:
+    - vulnerable
+    - exposed
+    - critical
+    - high
+    - unauthorized
+    - cve-
+
+  negative_indicators:
+    - not vulnerable
+    - timeout
+    - failed
+    - secure
+    - no vulnerabilities
+    - false
+
+# Report Structure Configuration
+report_structure:
+  title: Penetration Test Report
+  organization: International Registries, Inc
+  confidentiality_notice: |
+    This document contains information from BSOL Systems Pvt Ltd that is confidential and privileged.
+
+    The information is intended for the private use of IRI. By accepting this document, you agree to keep
+    the contents in confidence and not copy, disclose, or distribute this without written request to add
+    written confirmation from BSOL.
+
+    If you are not the intended recipient, be aware that any disclosure, copying, or distribution of the
+    contents of this document is prohibited.
+
+# Classification Table Configuration
+classification_table:
+  headers:
+    - Environment
+    - IP
+    - Vulnerability
+    - Priority
+    - Threat Status
+    - Comments
+
+  vulnerabilities:
+    - name: TLS/SSL Cipher Hardening
+      priority: High
+      status: NO
+      comment: ""
+
+    - name: Brute Force Attack
+      priority: High
+      status: NO
+      comment: ""
+
+    - name: DoS attack
+      priority: High
+      status: NO
+      comment: ""
+
+    - name: Exploitation Script Attack
+      priority: High
+      status: YES
+      comment: Found vulnerabilities
+
+    - name: DDoS attack
+      priority: High
+      status: NO
+      comment: ""
+
+    - name: Aggressive Attack
+      priority: High
+      status: NO
+      comment: ""
+
+  environments:
+    Production:
+      - 3.135.76.30 [Prod-Audit]
+      - 3.18.34.103 [Prod_DB]
+      - 3.143.178.28 (SSO)
+
+    UAT:
+      - 18.221.192.236 [UAT_Audit]
+      - 18.218.143.25 [UAT-SMTP]
+
+    Test:
+      - 3.138.164.20 [Audit-Training]

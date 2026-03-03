@@ -1,0 +1,136 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-01-02 15:37 +0530
+NSE: Loaded 158 scripts for scanning.
+NSE: Script Pre-scanning.
+Initiating NSE at 15:37
+Completed NSE at 15:37, 0.00s elapsed
+Initiating NSE at 15:37
+Completed NSE at 15:37, 0.00s elapsed
+Initiating NSE at 15:37
+Completed NSE at 15:37, 0.00s elapsed
+Initiating Ping Scan at 15:37
+Scanning 3.138.164.20 [4 ports]
+Completed Ping Scan at 15:37, 0.26s elapsed (1 total hosts)
+Initiating Parallel DNS resolution of 1 host. at 15:37
+Completed Parallel DNS resolution of 1 host. at 15:37, 0.03s elapsed
+Initiating SYN Stealth Scan at 15:37
+Scanning ec2-3-138-164-20.us-east-2.compute.amazonaws.com (3.138.164.20) [1000 ports]
+Discovered open port 3389/tcp on 3.138.164.20
+Discovered open port 443/tcp on 3.138.164.20
+Discovered open port 8181/tcp on 3.138.164.20
+Completed SYN Stealth Scan at 15:37, 14.57s elapsed (1000 total ports)
+Initiating Service scan at 15:37
+Scanning 3 services on ec2-3-138-164-20.us-east-2.compute.amazonaws.com (3.138.164.20)
+Completed Service scan at 15:37, 15.28s elapsed (3 services on 1 host)
+Initiating OS detection (try #1) against ec2-3-138-164-20.us-east-2.compute.amazonaws.com (3.138.164.20)
+Retrying OS detection (try #2) against ec2-3-138-164-20.us-east-2.compute.amazonaws.com (3.138.164.20)
+Initiating Traceroute at 15:37
+Completed Traceroute at 15:37, 3.02s elapsed
+Initiating Parallel DNS resolution of 6 hosts. at 15:37
+Completed Parallel DNS resolution of 6 hosts. at 15:37, 0.50s elapsed
+NSE: Script scanning 3.138.164.20.
+Initiating NSE at 15:37
+Completed NSE at 15:38, 12.36s elapsed
+Initiating NSE at 15:38
+Completed NSE at 15:38, 2.82s elapsed
+Initiating NSE at 15:38
+Completed NSE at 15:38, 0.00s elapsed
+Nmap scan report for ec2-3-138-164-20.us-east-2.compute.amazonaws.com (3.138.164.20)
+Host is up (0.26s latency).
+Not shown: 997 filtered tcp ports (no-response)
+PORT     STATE SERVICE       VERSION
+443/tcp  open  ssl/http      nginx 1.25.5
+| http-methods: 
+|_  Supported Methods: GET HEAD POST OPTIONS
+|_ssl-date: TLS randomness does not represent time
+|_http-server-header: nginx/1.25.5
+| ssl-cert: Subject: commonName=audit-training.register-iri.com
+| Subject Alternative Name: DNS:audit-training.register-iri.com, DNS:www.audit-training.register-iri.com
+| Issuer: commonName=Go Daddy Secure Certificate Authority - G2/organizationName=GoDaddy.com, Inc./stateOrProvinceName=Arizona/countryName=US
+| Public Key type: rsa
+| Public Key bits: 4096
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2025-10-24T17:27:54
+| Not valid after:  2026-11-25T17:27:54
+| MD5:     2ea7 326f b6c9 33b2 78ad d217 b5ef a639
+| SHA-1:   3cd6 dd17 7575 c35b 47c8 b873 0c9a 3fad 2e97 d488
+|_SHA-256: e549 46cd 5b2b 5c3a 751f 3eae e2d1 d4a6 286d 089c 4488 be74 3f75 220f dc2e afff
+|_http-favicon: Unknown favicon MD5: 186A8AD697F86CE043467C7870E0CE8A
+| http-title: Site doesn't have a title (text/html; charset=UTF-8).
+|_Requested resource was https://ec2-3-138-164-20.us-east-2.compute.amazonaws.com/
+| tls-alpn: 
+|   http/1.1
+|   http/1.0
+|_  http/0.9
+3389/tcp open  ms-wbt-server Microsoft Terminal Services
+| ssl-cert: Subject: commonName=EC2AMAZ-ITBPF53
+| Issuer: commonName=EC2AMAZ-ITBPF53
+| Public Key type: rsa
+| Public Key bits: 2048
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2025-11-30T12:07:08
+| Not valid after:  2026-06-01T12:07:08
+| MD5:     864d 2e59 b3df 0dd7 debe 499f 6700 7e31
+| SHA-1:   8789 309a 8e4d f695 07d8 ba04 ec87 0948 286f a101
+|_SHA-256: 5fb5 1a64 72c2 122c 3cfc 0adf 993e 06be 7fea ec96 e9d4 049a b5b2 8567 724f 01af
+| rdp-ntlm-info: 
+|   Target_Name: EC2AMAZ-ITBPF53
+|   NetBIOS_Domain_Name: EC2AMAZ-ITBPF53
+|   NetBIOS_Computer_Name: EC2AMAZ-ITBPF53
+|   DNS_Domain_Name: EC2AMAZ-ITBPF53
+|   DNS_Computer_Name: EC2AMAZ-ITBPF53
+|   Product_Version: 10.0.20348
+|_  System_Time: 2026-01-02T10:08:00+00:00
+|_ssl-date: 2026-01-02T10:08:10+00:00; 0s from scanner time.
+8181/tcp open  ssl/http      WildFly Application Server 15.0.0 - 29.0.1
+|_http-favicon: Unknown favicon MD5: D9C04E84269281A37E8F024578FFD4F3
+| http-methods: 
+|_  Supported Methods: GET HEAD POST
+|_ssl-date: 2026-01-02T10:08:10+00:00; 0s from scanner time.
+| ssl-cert: Subject: commonName=audit-training.register-iri.com
+| Subject Alternative Name: DNS:audit-training.register-iri.com, DNS:www.audit-training.register-iri.com
+| Issuer: commonName=Go Daddy Secure Certificate Authority - G2/organizationName=GoDaddy.com, Inc./stateOrProvinceName=Arizona/countryName=US
+| Public Key type: rsa
+| Public Key bits: 4096
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2024-10-23T17:26:59
+| Not valid after:  2025-11-24T17:26:59
+| MD5:     c12c aec0 0314 44ad f952 1c20 579f 86cb
+| SHA-1:   6f9e e419 3dcb da21 eeae 9e51 bc72 a48d c371 dbe5
+|_SHA-256: f314 43c4 1c3e 2653 4e23 34ed 8fc1 9964 e5d4 8f0f 02d6 4407 31a4 a600 50a1 4256
+| tls-alpn: 
+|   h2
+|_  http/1.1
+|_http-title: Welcome to WildFly
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+OS fingerprint not ideal because: Missing a closed TCP port so results incomplete
+No OS matches for host
+Uptime guess: 28.930 days (since Thu Dec  4 17:18:24 2025)
+Network Distance: 12 hops
+TCP Sequence Prediction: Difficulty=255 (Good luck!)
+IP ID Sequence Generation: Incremental
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+TRACEROUTE (using port 443/tcp)
+HOP RTT       ADDRESS
+1   0.69 ms   192.168.1.1
+2   3.34 ms   nsg-static-197.117.75.182-airtel.com (182.75.117.197)
+3   208.80 ms 116.119.57.99
+4   219.78 ms 116.119.109.245
+5   ...
+6   219.43 ms 116.119.57.43
+7   ...
+8   248.76 ms 108.166.248.76
+9   ... 11
+12  257.96 ms ec2-3-138-164-20.us-east-2.compute.amazonaws.com (3.138.164.20)
+
+NSE: Script Post-scanning.
+Initiating NSE at 15:38
+Completed NSE at 15:38, 0.00s elapsed
+Initiating NSE at 15:38
+Completed NSE at 15:38, 0.00s elapsed
+Initiating NSE at 15:38
+Completed NSE at 15:38, 0.01s elapsed
+Read data files from: /usr/share/nmap
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 54.72 seconds
+           Raw packets sent: 2126 (98.704KB) | Rcvd: 1276 (75.977KB)

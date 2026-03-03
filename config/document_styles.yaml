@@ -1,0 +1,54 @@
+# Document Styling Configuration
+# Defines Word document styles used in report generation
+
+styles:
+  custom_title:
+    name: Custom Title
+    type: paragraph
+    font:
+      name: Calibri
+      size: 18
+      bold: true
+    paragraph:
+      alignment: center
+      space_after: 12
+
+  custom_normal:
+    name: Custom Normal
+    type: paragraph
+    font:
+      name: Calibri
+      size: 11
+    paragraph:
+      space_after: 6
+
+  nmap_output:
+    name: Nmap Output
+    type: paragraph
+    font:
+      name: Calibri
+      size: 10
+    paragraph:
+      left_indent: 0.25
+      line_spacing: 1.0
+      space_after: 0
+
+# Table Configuration
+tables:
+  default:
+    style: Table Grid
+    autofit: false
+
+  classification:
+    style: Table Grid
+    headers:
+      alignment: center
+      bold: true
+
+# Page Configuration
+page:
+  margin:
+    top: 1.0
+    bottom: 1.0
+    left: 1.0
+    right: 1.0
